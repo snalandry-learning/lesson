@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Basic Needs Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52;
+            --accent: #d4af37;
+            --text: #2c3e50;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+            --shadow: rgba(26, 58, 82, 0.08);
+            --correct: #2d7a3e;
+            --incorrect: #8b4a4a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .module-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        h2 {
+            font-family: 'Fraunces', serif;
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        h3 {
+            font-family: 'Fraunces', serif;
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin: 2rem 0 1rem;
+        }
+        
+        ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+        
+        li {
+            margin: 0.75rem 0;
+            line-height: 1.7;
+        }
+        
+        .assessment {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .scenario {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.25rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #888;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border-left-color: var(--correct);
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left-color: var(--incorrect);
+        }
+        
+        .feedback-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .correct .feedback-label {
+            color: var(--correct);
+        }
+        
+        .incorrect .feedback-label {
+            color: var(--incorrect);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .content { padding: 0 1rem; margin: 2rem auto; }
+            .content-section { padding: 1.5rem; }
+            .assessment { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 1</div>
+            <h1>How to Conduct a Basic Needs Assessment for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">← Course Home</a>
+                <a href="lesson-02.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Why do a needs assessment?</h2>
+            <p>A needs assessment is the foundation of any successful e-learning project. It serves three critical purposes:</p>
+            <ul>
+                <li><strong>Identifies the problem that training can help solve:</strong> Not every organizational challenge requires training. A needs assessment helps you determine the root cause of performance gaps.</li>
+                <li><strong>Helps to determine if training is the only solution:</strong> Sometimes the issue isn't a lack of knowledge or skills. It might be a process problem, a technology limitation, or a resource constraint that training alone cannot fix.</li>
+                <li><strong>Helps identify existing solutions:</strong> Before investing in new training, discover what resources already exist. You may find that content can be repurposed, updated, or combined rather than built from scratch.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Define stakeholders</h2>
+            <p>Stakeholders are individuals or groups who have an interest in or influence over the project. Properly identifying and managing stakeholders is essential for project success.</p>
+            <ul>
+                <li><strong>Some stakeholders will not have roles on the development team:</strong> Sponsors, executives, and department heads may influence the project without being directly involved in daily development activities.</li>
+                <li><strong>Learners are the most crucial stakeholders:</strong> The people who will use the training should always be at the center of your design decisions. Their needs, preferences, and constraints drive the entire project.</li>
+                <li><strong>Document communication channels:</strong> Establish how you'll communicate with each stakeholder group. Some may need weekly updates, while others require only milestone reports.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Collect outcomes</h2>
+            <p>Outcomes define what success looks like. They provide the measurable criteria you'll use to evaluate whether the training achieved its goals.</p>
+            <ul>
+                <li><strong>Course "before and after":</strong> Clearly articulate the current state and the desired future state. What will be different after learners complete the training?</li>
+                <li><strong>Determine how to communicate results:</strong> Decide early how you'll measure and report outcomes. Will you track completion rates, test scores, behavior changes, or business metrics?</li>
+                <li><strong>Describe who the results will be important to:</strong> Different stakeholders care about different outcomes. Executives may focus on ROI, while managers care about team performance, and learners want career development.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Constraints and dependencies</h2>
+            <p>Every project operates within limitations. Identifying these early prevents surprises and helps you plan realistically.</p>
+            <ul>
+                <li><strong>Blockers:</strong> What could prevent the project from moving forward? This might include stakeholder availability, budget approval delays, or competing priorities.</li>
+                <li><strong>Rules and regulations:</strong> Compliance requirements, industry standards, and company policies shape what you can and cannot do in your training.</li>
+                <li><strong>Technical issues:</strong> LMS capabilities, bandwidth limitations, device compatibility, and accessibility requirements all influence design decisions.</li>
+                <li><strong>Timelines:</strong> Deadlines drive the project. Understand both hard deadlines (regulatory compliance dates) and soft deadlines (business preferences).</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>What to do with the completed documentation?</h2>
+            <p>A needs assessment isn't just a checkbox exercise. The documentation you create becomes a valuable reference throughout the project lifecycle.</p>
+            <ul>
+                <li><strong>Project plan:</strong> Use the needs assessment to inform your project timeline, resource allocation, and milestone planning.</li>
+                <li><strong>Marketing materials:</strong> The outcomes and stakeholder information help you create compelling promotional content that resonates with learners.</li>
+                <li><strong>Status reports:</strong> Reference the needs assessment when updating stakeholders to show how the project aligns with original goals and addresses identified needs.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> A manager requests mandatory training for all employees on a new software system. When you ask about the performance gap, the manager says, "Everyone needs to know how to use it." You discover that 60% of employees already use the software daily, and the remaining 40% have access to vendor documentation and support.
+            </div>
+            
+            <p class="question">What is the most critical question the needs assessment should answer before proceeding with the training project?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>What specific performance problems exist that training will solve, and does the training need to target all employees or only the 40% who are not currently using the software effectively?</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Problem Identification)</div>
+                        <p>This is the core function of a needs assessment: identifying the actual problem. The scenario suggests that not everyone needs training, and there may not be a performance problem at all if existing resources are adequate. A needs assessment prevents wasted resources on unnecessary training.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>What are the technical constraints of the LMS, and what timeline does the manager prefer for the course launch?</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Premature Implementation Focus)</div>
+                        <p>While these are valid questions, they address implementation details before confirming that training is actually needed. A needs assessment must first determine whether training is the right solution before diving into logistics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

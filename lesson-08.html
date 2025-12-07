@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8: Course Implementation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 8</div>
+            <h1>How to Implement a New E-Learning Course</h1>
+            <div class="nav-links">
+                <a href="lesson-07.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-09.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Pre-launch testing</h2>
+            <p>Thorough testing before launch prevents technical failures that damage learner trust and course effectiveness.</p>
+            <ul>
+                <li><strong>LMS compatibility:</strong> Test the course in the actual LMS environment where learners will access it. Development environments often behave differently than production systems.</li>
+                <li><strong>SCORM compliance:</strong> Verify that tracking and reporting work correctly. Check that completion status, scores, and time spent are recorded accurately.</li>
+                <li><strong>Accessibility validation:</strong> Test with screen readers, keyboard-only navigation, and other assistive technologies to ensure all learners can access content.</li>
+                <li><strong>Cross-device testing:</strong> Confirm the course works on different devices, browsers, and operating systems that your audience uses.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Iterative testing approach</h2>
+            <p>Testing in phases reduces risk and allows you to address issues before they affect large numbers of learners.</p>
+            <ul>
+                <li><strong>Small-scale pilot:</strong> Release to a small group first to identify technical issues, confusing content, or unexpected user behaviors.</li>
+                <li><strong>Feedback collection:</strong> Gather input from pilot users about their experience, clarity of instructions, and technical performance.</li>
+                <li><strong>Refinement before full launch:</strong> Address identified issues before rolling out to the full audience, preventing widespread frustration.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Pre-marketing and communication</h2>
+            <p>Effective communication prepares learners for the course and drives adoption.</p>
+            <ul>
+                <li><strong>Build awareness:</strong> Let learners know the course is coming, what it covers, and why it matters to them.</li>
+                <li><strong>Set expectations:</strong> Communicate time requirements, technical requirements, and deadlines clearly before launch.</li>
+                <li><strong>Clarify enrollment process:</strong> If the enrollment process is new or different, provide step-by-step guidance to reduce confusion on launch day.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Launch day preparation</h2>
+            <p>Day Zero should be predictable, not chaotic. Preparation makes the difference.</p>
+            <ul>
+                <li><strong>Technical support ready:</strong> Ensure help desk or technical support knows about the launch and can handle common issues.</li>
+                <li><strong>Monitoring plan:</strong> Watch enrollment numbers, completion rates, and support tickets to identify problems quickly.</li>
+                <li><strong>Rollback plan:</strong> Have a contingency plan if major technical issues emerge, including the ability to pull the course offline if necessary.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Post-launch monitoring</h2>
+            <p>Implementation doesn't end at launch. Initial monitoring helps you respond to issues before they escalate.</p>
+            <ul>
+                <li><strong>Early feedback:</strong> Collect and review learner feedback from the first days of access to catch usability issues.</li>
+                <li><strong>Performance metrics:</strong> Track completion rates, time-on-task, and assessment scores to identify content that may need adjustment.</li>
+                <li><strong>Technical incident tracking:</strong> Document any technical issues and resolutions to inform future launches and course updates.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> Three days before the mandatory course launch, a critical stakeholder asks to delay the launch, citing concerns about potential technical issues on the company's LMS and a worry that employees will be confused by the new enrollment process.
+            </div>
+            
+            <p class="question">Which action best addresses both the technical and communication concerns while adhering to implementation principles?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">A.</div>
+                    <div>Push back on the delay, immediately send out a pre-marketing message to all employees explaining the new enrollment process to solve the confusion, and schedule the launch for "Day Zero" as planned.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Ignores Technical Risk)</div>
+                        <p>Sending a message addresses communication but doesn't validate the technical stability of the course on the LMS. Proceeding without iterative testing risks technical failure (like tracking or compatibility issues) which can lead to catastrophic outcomes and destroy learner trust.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">B.</div>
+                    <div>Conduct an immediate, small-scale test on the LMS to validate SCORM reporting and screen reader functionality, and use the pre-marketing phase to check for confusion by testing small portions of the course with a subset of learners.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Iterative Testing)</div>
+                        <p>A successful implementation is about predictability. This approach addresses the technical concern by validating the course in the LMS environment (checking SCORM, screen reader functionality). It addresses the confusion concern by testing the learner experience and enrollment process with a small portion of the audience, preventing a chaotic "Day Zero."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

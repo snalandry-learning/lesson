@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Advanced Written Content</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        h3 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.35rem; margin: 2rem 0 1rem; }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 5</div>
+            <h1>How to Develop Advanced Written Content for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-04.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-06.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Instructional voice</h2>
+            <p>The instructional voice in e-learning serves as a virtual instructor, guiding learners through content in a supportive, engaging manner.</p>
+            <ul>
+                <li><strong>Compensate for isolation of learner:</strong> E-learners work alone without an instructor physically present. Your writing must provide the encouragement, clarity, and structure that an in-person teacher would offer.</li>
+                <li><strong>Virtual instructor:</strong> Write as if you're speaking directly to the learner. Use a conversational but professional tone that builds connection and trust.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Personalization</h2>
+            <p>Personalized content makes learners feel the training was designed specifically for them, increasing engagement and retention.</p>
+            <ul>
+                <li><strong>De-clutter:</strong> Remove unnecessary information, redundant explanations, and tangential content. Every sentence should serve the learning objective.</li>
+                <li><strong>Be supportive:</strong> Frame challenges as opportunities for growth. Acknowledge that learning can be difficult while expressing confidence in the learner's ability to succeed.</li>
+                <li><strong>Use "you" statements:</strong> Address the learner directly with "you" rather than "learners" or "employees." This creates an intimate, personal learning experience.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Direct instruction</h2>
+            <p>Direct instruction in e-learning means clear, actionable guidance that helps learners understand exactly what to do and why.</p>
+            <ul>
+                <li><strong>Active voice:</strong> Use active voice to make instructions clear and immediate. "Complete the assessment" is stronger than "The assessment should be completed."</li>
+                <li><strong>Explicit explanations:</strong> Don't assume learners will infer connections or implications. State them clearly.</li>
+                <li><strong>Actionable steps:</strong> Break complex processes into specific, sequential steps that learners can follow without confusion.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Cognitive load</h2>
+            <p>Managing cognitive load ensures learners can process and retain information effectively.</p>
+            <ul>
+                <li><strong>Chunking:</strong> Break content into small, manageable pieces. Each chunk should focus on one concept or skill.</li>
+                <li><strong>Scaffolding:</strong> Build from simple to complex, ensuring learners master foundational concepts before moving to advanced applications.</li>
+                <li><strong>Signposting:</strong> Use clear headings, transitions, and summaries to help learners track their progress and understand how pieces connect.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Writing for accessibility</h2>
+            <p>Accessible writing ensures all learners can engage with your content regardless of their abilities or assistive technologies.</p>
+            <ul>
+                <li><strong>Plain language:</strong> Use clear, straightforward language appropriate for your audience. Avoid jargon unless it's essential and defined.</li>
+                <li><strong>Descriptive text:</strong> Provide text alternatives for visual content so screen reader users receive equivalent information.</li>
+                <li><strong>Logical structure:</strong> Use proper heading hierarchies and semantic markup so assistive technologies can navigate content effectively.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> You receive a 15-page script from the SME written in formal, third-person language ("Employees shall adhere to procedure...") with long paragraphs of dense, technical jargon. The audience analysis shows the learners are highly motivated but have limited time to complete the mandatory training.
+            </div>
+            
+            <p class="question">What is the most effective strategy for editing this content to improve learner engagement and completion rates?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>Break the content into smaller, scannable chunks, convert to active voice, and integrate "you" statements to create a personalized, supportive instructional voice.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Empathy and Clarity)</div>
+                        <p>This strategy directly addresses the principles of advanced written content. It uses personalization ("you" statements) and direct instruction (active voice), which is crucial to compensate for the learner's isolation. Breaking content into smaller chunks also accommodates the learner's limited available time and reduces cognitive load.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>Keep the technical language to ensure accuracy, but record a professional narrator reading the script aloud to compensate for the isolation of the learner.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Fails to Refine Content)</div>
+                        <p>While a narrator can help with isolation, reading dense, jargon-filled content aloud does not solve the underlying problem of poor clarity and high cognitive load. The writing must be refined for clarity and flow; simply changing the delivery method will not fix poorly written text.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

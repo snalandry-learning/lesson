@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Assess Effectiveness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 9</div>
+            <h1>How to Assess the Effectiveness of an E-Learning Course</h1>
+            <div class="nav-links">
+                <a href="lesson-08.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-10.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Kirkpatrick's Four Levels of Evaluation</h2>
+            <p>This framework provides a structured approach to measuring training effectiveness at different levels of impact.</p>
+            <ul>
+                <li><strong>Level 1 - Reaction:</strong> How did learners feel about the training? Measured through satisfaction surveys and feedback forms.</li>
+                <li><strong>Level 2 - Learning:</strong> Did learners acquire the intended knowledge and skills? Measured through assessments, tests, and demonstrations.</li>
+                <li><strong>Level 3 - Behavior:</strong> Are learners applying what they learned on the job? Measured through observation, self-reports, and manager feedback.</li>
+                <li><strong>Level 4 - Results:</strong> Did the training impact business outcomes? Measured through performance metrics, productivity data, and ROI calculations.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Measuring against documented outcomes</h2>
+            <p>Your needs assessment defined the desired "after" state. Evaluation measures whether you achieved it.</p>
+            <ul>
+                <li><strong>Return to the needs assessment:</strong> Compare current performance against the measurable outcomes you documented at project start.</li>
+                <li><strong>Business metrics matter most:</strong> While completion rates and satisfaction scores are useful, they don't prove the training solved the business problem.</li>
+                <li><strong>Timeline for measurement:</strong> Behavior change and business results take time. Plan to measure at appropriate intervals, not just immediately after launch.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Question-level evaluation</h2>
+            <p>Analyzing performance on individual assessment questions reveals exactly where content succeeds or fails.</p>
+            <ul>
+                <li><strong>Identify weak objectives:</strong> When many learners miss questions related to specific learning objectives, those objectives need better instructional support.</li>
+                <li><strong>Question quality review:</strong> Low performance might indicate unclear questions or confusing distractors rather than poor instruction.</li>
+                <li><strong>Data-driven iteration:</strong> Use question-level data to prioritize content revisions, focusing effort where it will have the greatest impact.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Continuous improvement</h2>
+            <p>Evaluation should inform ongoing refinement, not just one-time assessment.</p>
+            <ul>
+                <li><strong>Regular review cycles:</strong> Schedule periodic evaluations to track changes in effectiveness over time and identify emerging issues.</li>
+                <li><strong>Iterative updates:</strong> Make small, targeted improvements based on evaluation data rather than waiting for major overhauls.</li>
+                <li><strong>Stakeholder communication:</strong> Share evaluation results with stakeholders to demonstrate value and justify continued investment or changes.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Common evaluation pitfalls</h2>
+            <p>Avoid these mistakes that undermine the value of evaluation efforts.</p>
+            <ul>
+                <li><strong>Over-relying on Level 1 data:</strong> High satisfaction doesn't prove learning or behavior change. Learners may enjoy training that doesn't actually improve performance.</li>
+                <li><strong>Measuring too soon:</strong> Evaluating immediately after training misses the real question: did behavior change persist over time?</li>
+                <li><strong>Ignoring negative results:</strong> When evaluation shows the training didn't work, that's valuable information. Use it to improve rather than dismiss it.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> Six months after a professional development course launches, the project sponsor asks for an evaluation. The course had a 95% completion rate, but business performance reports show no change in the desired metrics.
+            </div>
+            
+            <p class="question">What is the most valuable next step to assess the true effectiveness and determine a plan for course iteration?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">A.</div>
+                    <div>Conduct an evaluation focused on Level 1 (Surveys) to gather user satisfaction feedback and perceived relevance, since the high completion rate indicates engagement.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Insufficient Data)</div>
+                        <p>Relying on Level 1 (satisfaction surveys) is insufficient when business metrics are failing. A high completion rate alone is not a complete measure of success; it only measures learner experience and confidence, not actual behavioral change.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">B.</div>
+                    <div>Compare the current performance statistics against the measurable "After" state defined in the Needs Assessment and use question-level evaluation to determine which learning objectives were not effectively supported by the content.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Data-Driven Iteration)</div>
+                        <p>Effectiveness must be measured against the organizational strategy and documented outcomes. Comparing business performance to the Needs Assessment's "After" state identifies the gap. Using question-level evaluation provides the data to pinpoint exactly which instructional areas or learning objectives need iteration and refinement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

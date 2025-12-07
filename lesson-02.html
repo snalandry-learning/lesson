@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Audience Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52;
+            --accent: #d4af37;
+            --text: #2c3e50;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+            --shadow: rgba(26, 58, 82, 0.08);
+            --correct: #2d7a3e;
+            --incorrect: #8b4a4a;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .module-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        h2 {
+            font-family: 'Fraunces', serif;
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+        
+        li {
+            margin: 0.75rem 0;
+            line-height: 1.7;
+        }
+        
+        .assessment {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .scenario {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.25rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #888;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border-left-color: var(--correct);
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left-color: var(--incorrect);
+        }
+        
+        .feedback-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .content { padding: 0 1rem; margin: 2rem auto; }
+            .content-section, .assessment { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 2</div>
+            <h1>How to Perform a Basic Audience Analysis for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-01.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-03.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Why make the effort of developing an audience analysis?</h2>
+            <p>Understanding your audience is essential to creating effective e-learning. An audience analysis ensures your training resonates with learners and meets their actual needs.</p>
+            <ul>
+                <li><strong>Ensure content is a good fit:</strong> Different audiences have different knowledge levels, learning preferences, and motivations. Content that works for senior managers may fail with frontline employees, and vice versa.</li>
+                <li><strong>Accessibility:</strong> An audience analysis helps you identify accessibility needs upfront. Some learners may require screen readers, closed captions, or alternative input methods.</li>
+                <li><strong>To not leave anyone out:</strong> By understanding the full range of your audience, you can design inclusive training that serves all learners, not just the majority or the most vocal group.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Simple template for document</h2>
+            <p>You don't need complex software to create an effective audience analysis. A straightforward template helps you gather and organize the information you need.</p>
+            <ul>
+                <li><strong>Excel or Google Sheets:</strong> A spreadsheet is often the most practical tool. It's collaborative, easy to update, and can be shared with stakeholders.</li>
+                <li><strong>Basic information:</strong> Capture demographics, job roles, experience levels, and prior knowledge. This foundational data shapes your content approach.</li>
+                <li><strong>Considerations:</strong> Document learning preferences, technical constraints (devices, bandwidth), accessibility needs, and time availability for training.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Stakeholder input</h2>
+            <p>Your audience analysis should be a collaborative effort. Stakeholders provide valuable insights you might not discover on your own.</p>
+            <ul>
+                <li><strong>Create basic template and iterate:</strong> Start with a draft and refine it based on stakeholder feedback. Don't wait for perfection before sharing.</li>
+                <li><strong>Observe limits on words/characters:</strong> Keep requests for input focused and manageable. Stakeholders are busy people—asking them to fill out lengthy forms reduces response rates.</li>
+                <li><strong>Share results:</strong> When stakeholders contribute to the analysis, show them what you learned and how it will influence the design. This builds buy-in and trust.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Generate a summary</h2>
+            <p>Raw data is useful, but a well-crafted summary makes the audience analysis actionable for your entire team.</p>
+            <ul>
+                <li><strong>Summary can go with the needs document:</strong> Combine your audience analysis summary with the needs assessment to create a complete picture of the project context.</li>
+                <li><strong>Describe how proposed training will benefit the audience:</strong> Connect the dots between audience characteristics and your design decisions. Show how the training aligns with learner needs and preferences.</li>
+                <li><strong>Describe any issues with the training and the selected audience:</strong> Be honest about mismatches or challenges. If the audience is too diverse for a single course, or if technical constraints will limit some learners, document these issues early.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>What to do with the completed documentation?</h2>
+            <p>An audience analysis is a living reference that informs multiple aspects of your project.</p>
+            <ul>
+                <li><strong>Share with SMEs:</strong> Subject matter experts need to understand who they're writing for. An audience analysis helps them pitch content at the right level and use appropriate examples.</li>
+                <li><strong>Develop course metadata:</strong> Use audience information to create accurate course descriptions, prerequisites, and difficulty ratings that help learners self-select appropriately.</li>
+                <li><strong>Share with marketing team:</strong> Marketing needs to know who will benefit from the training so they can target promotions effectively and craft messaging that resonates.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> Your stakeholder provides the following audience description: "This training is for all employees, ages 22-65, across six departments." When you ask for more detail, the stakeholder says, "That should be enough information to get started."
+            </div>
+            
+            <p class="question">Why is this audience description insufficient for developing effective e-learning?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>It lacks critical information about prior knowledge, technical access, accessibility needs, learning preferences, and time availability, all of which directly impact content design and delivery decisions.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Actionable Data)</div>
+                        <p>This response identifies what's missing: the specific considerations that inform design decisions. Without understanding prior knowledge, you can't pitch content at the right level. Without knowing technical access, you can't choose appropriate media. Without accessibility needs, you risk excluding learners. The description provided is too generic to be useful.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>It doesn't include specific job titles and reporting structures, which are needed to assign the correct learning paths in the LMS.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Administrative Focus)</div>
+                        <p>While job titles may help with LMS administration, they don't address the core purpose of an audience analysis: understanding learner characteristics that shape content design. This response focuses on logistics rather than learning effectiveness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

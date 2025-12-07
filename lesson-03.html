@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Project Charter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52;
+            --accent: #d4af37;
+            --text: #2c3e50;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+            --shadow: rgba(26, 58, 82, 0.08);
+            --correct: #2d7a3e;
+            --incorrect: #8b4a4a;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .module-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        h2 {
+            font-family: 'Fraunces', serif;
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+        
+        li {
+            margin: 0.75rem 0;
+            line-height: 1.7;
+        }
+        
+        .assessment {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .scenario {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 1.25rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #888;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border-left-color: var(--correct);
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left-color: var(--incorrect);
+        }
+        
+        .feedback-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .content { padding: 0 1rem; margin: 2rem auto; }
+            .content-section, .assessment { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 3</div>
+            <h1>How to Establish a Project Charter for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-02.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-04.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Who needs to approve a charter?</h2>
+            <p>A project charter requires formal approval from key stakeholders who control critical resources and authority.</p>
+            <ul>
+                <li><strong>Budget:</strong> Financial stakeholders must approve the resources allocated to the project. Without budget approval, you cannot hire contractors, purchase tools, or commit to production costs.</li>
+                <li><strong>Policy:</strong> Policy owners ensure the project aligns with organizational rules, compliance requirements, and strategic priorities. Their approval legitimizes the work.</li>
+                <li><strong>Operations:</strong> Operational leaders confirm that the project fits within business workflows, doesn't conflict with other initiatives, and has the necessary support infrastructure.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>What goes in the charter?</h2>
+            <p>A project charter provides the essential information needed to authorize and guide the work.</p>
+            <ul>
+                <li><strong>Scope:</strong> Clearly define what the project will deliver and, equally important, what it will not deliver. Scope statements prevent misunderstandings and scope creep.</li>
+                <li><strong>Outcomes:</strong> Describe the measurable results the project will achieve. These outcomes come directly from your needs assessment.</li>
+                <li><strong>Stakeholders:</strong> Identify all parties who have an interest in or influence over the project, along with their roles and responsibilities.</li>
+                <li><strong>Timelines:</strong> Establish key milestones and deadlines that anchor the project schedule and set expectations for deliverables.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>How to use the charter as a living document</h2>
+            <p>A project charter is not a static artifact created at the beginning and forgotten. It should evolve with the project.</p>
+            <ul>
+                <li><strong>Assign stewardship:</strong> Designate someone responsible for maintaining and updating the charter as circumstances change. This is often the project manager or instructional design lead.</li>
+                <li><strong>Share as appropriate:</strong> Make the charter accessible to team members and stakeholders who need to reference it, but protect sensitive information like budget details.</li>
+                <li><strong>Set review milestone dates:</strong> Schedule regular reviews to ensure the charter still reflects current reality. Major changes to scope, timeline, or resources should trigger charter updates.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>How the charter will inform later steps</h2>
+            <p>The charter influences nearly every subsequent project decision and communication.</p>
+            <ul>
+                <li><strong>Project plan:</strong> The detailed project plan builds on the charter's foundation, translating high-level scope and timelines into specific tasks and dependencies.</li>
+                <li><strong>Other business timelines:</strong> When the training project intersects with product launches, policy changes, or organizational initiatives, the charter helps coordinate across these efforts.</li>
+                <li><strong>Communication with learners:</strong> The charter's scope and outcomes statements help you craft clear, compelling messages about why the training exists and what learners will gain.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>What to do with the completed document?</h2>
+            <p>Once approved, the charter becomes a reference point throughout the project lifecycle.</p>
+            <ul>
+                <li><strong>Reference in project documents:</strong> Link back to the charter in status reports, design documents, and change requests to show alignment with approved plans.</li>
+                <li><strong>Review according to schedule:</strong> Conduct scheduled reviews to validate that the project remains on track with charter commitments.</li>
+                <li><strong>Validate in training evaluations:</strong> When evaluating training effectiveness, compare results against the outcomes documented in the charter to measure success.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> A department head initiates a new e-learning course, provides a budget in an email, and sets a deadline. When you ask for a Project Charter, the head states, "That's unnecessary bureaucracy. The email is my approval."
+            </div>
+            
+            <p class="question">Why is insisting on a formal Project Charter the most critical action for the Instructional Designer?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">B.</div>
+                    <div>The Charter formalizes the project's scope, defines the required budget/policy/operations approvals, and establishes the project as a legitimate effort protected from later scope creep or disputes.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Establishing Authority)</div>
+                        <p>The most critical purpose of the charter at the start of a project is to establish authority and boundaries. Receiving formal approvals from those responsible for Budget and Policy prevents future disputes and protects the project from delays or scope creep that an informal email cannot.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">A.</div>
+                    <div>The Charter is a "living document" that defines review milestone dates, ensuring the course can be updated and validated in future training evaluations.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Long-Term Focus)</div>
+                        <p>This response is true—the charter is a living document—but it focuses on the document's long-term utility (updates and evaluation). It misses the primary function of securing the project's initial legitimacy and protection against resource or scope challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

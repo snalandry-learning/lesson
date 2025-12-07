@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Team Communication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 10</div>
+            <h1>How to Communicate with your E-Learning Development Team</h1>
+            <div class="nav-links">
+                <a href="lesson-09.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Choosing appropriate communication channels</h2>
+            <p>Different types of communication require different channels. Using the wrong channel causes confusion, lost information, and project delays.</p>
+            <ul>
+                <li><strong>Formal documentation:</strong> Use project management tools, shared drives, or email for decisions, approvals, and important updates that need a permanent record.</li>
+                <li><strong>Quick coordination:</strong> Chat platforms work well for brief questions, status checks, and scheduling, but should not replace formal documentation.</li>
+                <li><strong>Complex discussions:</strong> Video calls or in-person meetings are best for brainstorming, resolving conflicts, and making nuanced decisions that benefit from real-time dialogue.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Record-keeping and accountability</h2>
+            <p>Clear documentation protects the project and ensures everyone stays aligned.</p>
+            <ul>
+                <li><strong>Chat is not reliable for records:</strong> Messages in chat platforms get buried, searched ineffectively, and often deleted. Don't use chat as the primary communication method for critical decisions.</li>
+                <li><strong>Formal sign-off sheets:</strong> Major milestones, budget changes, and content approvals require documented sign-off that creates clear accountability.</li>
+                <li><strong>Centralized project planning apps:</strong> Tools like Asana, Monday, or Jira provide a single source of truth for project status, decisions, and action items.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Working across time zones</h2>
+            <p>Distributed teams require extra attention to communication practices.</p>
+            <ul>
+                <li><strong>Asynchronous documentation:</strong> Don't assume everyone can attend meetings. Document decisions and action items so team members in different time zones can stay informed.</li>
+                <li><strong>Clear response expectations:</strong> Set explicit expectations for response times. What's "urgent" for someone working now might not be seen for 12 hours by someone sleeping.</li>
+                <li><strong>Recording meetings:</strong> When synchronous meetings are necessary, record them for team members who couldn't attend live.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Stakeholder communication</h2>
+            <p>Different stakeholders need different types and frequencies of communication.</p>
+            <ul>
+                <li><strong>Executive summaries:</strong> Senior stakeholders need high-level status, major decisions, and problems requiring their intervention—not detailed task updates.</li>
+                <li><strong>Team member detail:</strong> The development team needs granular information about tasks, dependencies, and technical requirements.</li>
+                <li><strong>SME engagement:</strong> Subject matter experts need focused requests with clear deadlines, not vague asks or constant interruptions.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Communication best practices</h2>
+            <p>These principles improve communication effectiveness across all channels.</p>
+            <ul>
+                <li><strong>Be clear and specific:</strong> Vague requests lead to misaligned expectations. Specify exactly what you need, by when, and in what format.</li>
+                <li><strong>Confirm understanding:</strong> For important communications, ask recipients to confirm they understand what's being requested or decided.</li>
+                <li><strong>Document decisions immediately:</strong> When decisions are made in meetings or calls, document them right away while details are fresh.</li>
+                <li><strong>Use accountability matrices:</strong> RACI charts or similar tools clarify who is Responsible, Accountable, Consulted, and Informed for each project task.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> Your development team is working remotely across multiple time zones. The Project Manager insists on using the company chat platform for all content approvals, budget changes, and status updates because it's "fastest."
+            </div>
+            
+            <p class="question">Which principle is the Project Manager violating, and what is the best practice alternative?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">A.</div>
+                    <div>Violating the principle of accountability matrices. The alternative is to send urgent requests via chat, but immediately follow up by documenting them on a formal Sign-Off Sheet or the main project planning application.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Secondary Fix)</div>
+                        <p>This response is a secondary fix: using sign-off sheets is good, but the core failure is the initial misuse of the communication channel itself. The Project Manager is creating a chaotic environment by using a fleeting channel for permanent decisions.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">B.</div>
+                    <div>Violating the principle of record-keeping and appropriate channels. The alternative is to use the dedicated project planning app for all major approvals and documentation, reserving chat for only urgent, quick clarifications that are not reliable as a record.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Channel Selection)</div>
+                        <p>Using chat for major approvals (budget, content) directly violates the principle that chat/direct messages are "not reliable as record-keeping" and should "not be used as the primary communication method" for vital project information. The best practice is to move all major decisions and records to a formal, shared repository like a project planning app.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section" style="margin-top: 3rem; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white;">
+            <h2 style="color: white; border: none; padding-bottom: 0;">Congratulations!</h2>
+            <p style="font-size: 1.1rem; margin-top: 1rem;">You have completed all ten modules of the E-Learning Professional Development Course.</p>
+            <div style="margin-top: 2rem;">
+                <a href="index.html" class="nav-link" style="display: inline-block;">Return to Course Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

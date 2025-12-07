@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Professional Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --light: #f5f5f5;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--primary);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(233, 69, 96, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.35rem;
+            opacity: 0.95;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .intro-section {
+            max-width: 900px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-box {
+            background: white;
+            border-radius: 16px;
+            padding: 45px 50px;
+            box-shadow: 0 8px 30px var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .welcome-box h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #333;
+        }
+
+        .welcome-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .modules-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 80px auto 50px;
+            padding: 0 20px;
+        }
+
+        .modules-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .modules-header p {
+            font-size: 1.15rem;
+            color: #666;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px var(--shadow);
+            text-decoration: none;
+            color: var(--primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.1s; }
+        .module-card:nth-child(2) { animation-delay: 0.15s; }
+        .module-card:nth-child(3) { animation-delay: 0.2s; }
+        .module-card:nth-child(4) { animation-delay: 0.25s; }
+        .module-card:nth-child(5) { animation-delay: 0.3s; }
+        .module-card:nth-child(6) { animation-delay: 0.35s; }
+        .module-card:nth-child(7) { animation-delay: 0.4s; }
+        .module-card:nth-child(8) { animation-delay: 0.45s; }
+        .module-card:nth-child(9) { animation-delay: 0.5s; }
+        .module-card:nth-child(10) { animation-delay: 0.55s; }
+        .module-card:nth-child(11) { animation-delay: 0.6s; }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover::before {
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(233, 69, 96, 0.25);
+            border-color: var(--accent);
+        }
+
+        .module-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .module-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .module-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 100px;
+        }
+
+        footer p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.15rem;
+            }
+
+            .welcome-box {
+                padding: 35px 30px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modules-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>E-Learning Professional Development</h1>
+            <p class="subtitle">Master the Art of Instructional Design</p>
+        </div>
+    </div>
+
+    <div class="intro-section">
+        <div class="welcome-box">
+            <h2>How to Complete This Course</h2>
+            <p>Welcome to your professional development journey in e-learning design. This course consists of ten comprehensive modules, each building essential skills for creating effective digital learning experiences. You'll progress through each module at your own pace, exploring topics from needs assessment to team communication. Each lesson includes practical content and concludes with a scenario-based assessment that tests your decision-making abilities. When you encounter assessment questions, select your response to reveal detailed feedback explaining why each answer is correct or incorrect. Take your time with each module—reflect on the concepts, consider how they apply to your work, and use the assessments to deepen your understanding. Successful completion requires engaging thoughtfully with the material and demonstrating mastery through the assessments.</p>
+        </div>
+    </div>
+
+    <div class="modules-header">
+        <h2>Course Modules</h2>
+        <p>Click on any module below to begin your learning journey</p>
+    </div>
+
+    <div class="modules-grid">
+        <a href="lesson-01.html" class="module-card">
+            <div class="module-number">Module 1</div>
+            <h3 class="module-title">Basic Needs Assessment</h3>
+            <p class="module-description">Learn to identify training problems, define stakeholders, and collect meaningful outcomes for e-learning projects.</p>
+        </a>
+
+        <a href="lesson-02.html" class="module-card">
+            <div class="module-number">Module 2</div>
+            <h3 class="module-title">Audience Analysis</h3>
+            <p class="module-description">Develop comprehensive audience profiles to ensure your content fits learner needs and promotes accessibility.</p>
+        </a>
+
+        <a href="lesson-03.html" class="module-card">
+            <div class="module-number">Module 3</div>
+            <h3 class="module-title">Project Charter</h3>
+            <p class="module-description">Establish formal project authorization, define scope, and create living documentation for e-learning initiatives.</p>
+        </a>
+
+        <a href="lesson-04.html" class="module-card">
+            <div class="module-number">Module 4</div>
+            <h3 class="module-title">Learning Objectives</h3>
+            <p class="module-description">Write measurable, meaningful objectives that drive scenario-based assessments and learner success.</p>
+        </a>
+
+        <a href="lesson-05.html" class="module-card">
+            <div class="module-number">Module 5</div>
+            <h3 class="module-title">Advanced Written Content</h3>
+            <p class="module-description">Master instructional voice, personalization, and direct instruction techniques for engaging e-learning content.</p>
+        </a>
+
+        <a href="lesson-06.html" class="module-card">
+            <div class="module-number">Module 6</div>
+            <h3 class="module-title">Advanced Assessments</h3>
+            <p class="module-description">Design scenario-based assessments that measure application and judgment rather than simple recall.</p>
+        </a>
+
+        <a href="lesson-07.html" class="module-card">
+            <div class="module-number">Module 7</div>
+            <h3 class="module-title">Manage Assets</h3>
+            <p class="module-description">Organize written and media assets with proper metadata, version control, and intellectual property tracking.</p>
+        </a>
+
+        <a href="lesson-08.html" class="module-card">
+            <div class="module-number">Module 8</div>
+            <h3 class="module-title">Course Implementation</h3>
+            <p class="module-description">Launch e-learning courses successfully through iterative testing, marketing, and technical validation.</p>
+        </a>
+
+        <a href="lesson-09.html" class="module-card">
+            <div class="module-number">Module 9</div>
+            <h3 class="module-title">Assess Effectiveness</h3>
+            <p class="module-description">Evaluate course impact using data-driven methods and question-level analysis for continuous improvement.</p>
+        </a>
+
+        <a href="lesson-10.html" class="module-card">
+            <div class="module-number">Module 10</div>
+            <h3 class="module-title">Team Communication</h3>
+            <p class="module-description">Communicate effectively across distributed teams using appropriate channels and documentation practices.</p>
+        </a>
+
+        <a href="https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/07/06/20251207065308-UCBHYHCP.json" class="module-card">
+            <div class="module-number">E-Learning Chatbot</div>
+            <h3 class="module-title">Ask the Professor!</h3>
+            <p class="module-description">Questions about instructional design, LMS implementation? The Professor can help!</p>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2024 E-Learning Professional Development Course</p>
+    </footer>
+</body>
+</html>

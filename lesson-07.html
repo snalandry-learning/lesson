@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Manage Assets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 7</div>
+            <h1>How to Manage Written and Media Assets for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-06.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-08.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Centralized repository</h2>
+            <p>All project assets should live in a single, accessible location that the entire team can reach.</p>
+            <ul>
+                <li><strong>Single source of truth:</strong> When everyone works from the same repository, you eliminate version confusion and duplicate efforts.</li>
+                <li><strong>Accessibility:</strong> Choose a platform that all team members can access with appropriate permissions. Cloud storage is often ideal for distributed teams.</li>
+                <li><strong>Organization structure:</strong> Create a logical folder hierarchy that makes assets easy to find. Common structures include organization by module, by asset type, or by project phase.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Asset inventory and metadata</h2>
+            <p>Proper documentation makes assets searchable, reusable, and legally compliant.</p>
+            <ul>
+                <li><strong>Unique Asset IDs:</strong> Assign identifiers like "IMG-001" or "VID-042" to track assets across documents and versions.</li>
+                <li><strong>Descriptive information:</strong> Document what each asset is, what it depicts or contains, and where it's used in the course.</li>
+                <li><strong>Licensing and attribution:</strong> Record the source, license terms, and expiration dates for any purchased or licensed content. This protects your organization from legal risks.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Version control</h2>
+            <p>Managing versions prevents confusion and preserves the ability to roll back changes.</p>
+            <ul>
+                <li><strong>Naming conventions:</strong> Use consistent file names that include version numbers or dates, such as "script_v2.docx" or "video_2024-12-06.mp4".</li>
+                <li><strong>Do not delete previous versions:</strong> Storage is cheap; recreating content is not. Archive old versions rather than deleting them.</li>
+                <li><strong>Change logs:</strong> Maintain a record of what changed between versions and why, especially for content that goes through multiple review cycles.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Intellectual property protection</h2>
+            <p>Protecting IP ensures you can use assets legally and prevents future complications.</p>
+            <ul>
+                <li><strong>License documentation:</strong> Store copies of all license agreements, purchase receipts, and usage rights documentation.</li>
+                <li><strong>Attribution tracking:</strong> Know who created each asset, whether it's original work, purchased, or Creative Commons licensed.</li>
+                <li><strong>Usage restrictions:</strong> Document any limitations on how, where, or when assets can be used, such as geographic restrictions or time-limited licenses.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Reusability and future-proofing</h2>
+            <p>Assets managed well today become valuable resources for future projects.</p>
+            <ul>
+                <li><strong>Searchable metadata:</strong> Tag assets with keywords that describe their content, making them discoverable when building new courses.</li>
+                <li><strong>Editable formats:</strong> Store assets in formats that allow editing, not just final output files. Keep the Photoshop file, not just the JPEG.</li>
+                <li><strong>Documentation of context:</strong> Note why assets were created and what constraints shaped them, helping future teams understand if they're appropriate for reuse.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> The project is on hold for a week. The video producer asks where to upload all 40 raw video clips, the final edited file, and the three stock photo licenses used in the project. The Instructional Designer will not return for ten days.
+            </div>
+            
+            <p class="question">What is the most critical asset management step the producer should take now to ensure the project remains organized and future-proof?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>Consolidate all files (videos, photos, licenses) into a single shared, centralized repository and update the inventory list with an Asset ID, description, and licensing information for each item.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Metadata and IP Protection)</div>
+                        <p>Consolidating and documenting assets is the foundation of strong asset management. Maintaining an inventory list with Asset IDs and licensing information makes content searchable, ensures reusability, and protects the organization from legal risks regarding intellectual property.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>Delete all previous versions and raw footage to save server space, and only upload the final course-ready video file to the shared drive.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Violates Preservation)</div>
+                        <p>This action is a critical error. The course material states: "Do not delete previous versions. Storage is cheap; recreating content is not." Deleting raw footage and previous versions destroys reusability and auditability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

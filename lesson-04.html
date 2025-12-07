@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Learning Objectives</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7;
+            --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08);
+            --correct: #2d7a3e; --incorrect: #8b4a4a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 4</div>
+            <h1>How to Write Learning Objectives for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-03.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-05.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>How are learning objectives for E-Learning unique?</h2>
+            <p>E-learning objectives differ from traditional classroom objectives due to the medium's unique characteristics.</p>
+            <ul>
+                <li><strong>Self-paced nature:</strong> Learners progress at their own speed, so objectives must be clear enough to guide independent learning without instructor clarification.</li>
+                <li><strong>Personal tone:</strong> E-learning objectives often use "you will" language to speak directly to individual learners, creating a more intimate learning experience.</li>
+                <li><strong>Direct instruction:</strong> Objectives must be explicit and actionable because learners cannot raise their hand to ask questions or request examples.</li>
+                <li><strong>Measuring comprehension:</strong> In e-learning, objectives must be written to enable automated or scenario-based assessment, not just instructor observation.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Writing objectives for scenario-based assessments</h2>
+            <p>Scenario-based assessments require objectives that focus on application and decision-making rather than recall.</p>
+            <ul>
+                <li><strong>Specific measurements:</strong> Define exactly what behavior or decision the learner will demonstrate. Vague objectives lead to vague assessments.</li>
+                <li><strong>Deriving objectives from content:</strong> When you start with content, extract the key skills or decisions it supports, then write objectives that measure those applications.</li>
+                <li><strong>Deriving objectives from business needs:</strong> When you start with business outcomes, identify the behaviors that drive those outcomes, then craft objectives that measure those behaviors.</li>
+                <li><strong>Combining objectives:</strong> Complex scenarios often measure multiple objectives simultaneously, showing how skills integrate in real-world situations.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Customized learner feedback</h2>
+            <p>Objectives should guide not just assessment questions but also the feedback learners receive.</p>
+            <ul>
+                <li><strong>Meaningful:</strong> Feedback should connect back to the objective, explaining how the learner's choice relates to the desired outcome.</li>
+                <li><strong>Supportive:</strong> Frame feedback in terms of development and improvement, not judgment. The goal is to build confidence while correcting misunderstandings.</li>
+                <li><strong>Good, better, best:</strong> When multiple answers are plausible, tiered feedback helps learners understand why one choice is optimal even when others are acceptable.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Objectives for instruction vs. compliance</h2>
+            <p>Different types of training require different approaches to learning objectives.</p>
+            <ul>
+                <li><strong>Compliance training:</strong> Focuses on recall and recognition of rules, procedures, and requirements. Objectives often use verbs like "identify," "recognize," or "state."</li>
+                <li><strong>Skills training:</strong> Focuses on application and problem-solving. Objectives use verbs like "demonstrate," "apply," "analyze," or "evaluate."</li>
+                <li><strong>What can be measured:</strong> Write objectives only for outcomes you can actually assess. If you can't measure whether a learner achieved the objective, it's not useful for e-learning.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Documenting learning objectives</h2>
+            <p>Proper documentation makes objectives useful throughout the project lifecycle.</p>
+            <ul>
+                <li><strong>Mapped to content areas:</strong> Show which sections of content support which objectives. This mapping helps ensure complete coverage and identifies gaps.</li>
+                <li><strong>Assign unique IDs:</strong> Use identifiers like "OBJ-001" to reference objectives in design documents, assessments, and reports without rewriting full text.</li>
+                <li><strong>Reference in content drafts:</strong> When writing content, explicitly note which objectives each section addresses. This keeps the content focused and purposeful.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> The Subject Matter Expert (SME) insists on the following objective for a training module on anti-harassment policy: "Learners will understand the company's anti-harassment policy."
+            </div>
+            
+            <p class="question">Which revised objective best adheres to the principles of writing effective, measurable learning objectives for e-learning, especially for scenario-based assessments?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>Learners will be able to correctly categorize three realistic workplace interactions as either compliant or non-compliant with the anti-harassment policy.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Measurable Application)</div>
+                        <p>This objective is specific, measurable, and focuses on behavioral application. It shifts the focus from passive "understanding" to an observable behavior (categorization) in a realistic scenario, which is necessary for high-quality e-learning assessment.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>Learners will be able to recall the definition of harassment and identify the four stages of the reporting procedure.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Recall Focus)</div>
+                        <p>This focuses on lower-level objectives: recall and recognition of facts. While recall is sometimes a component, it fails to measure the desired outcome of the training, which is the learner's ability to use the policy when making decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>

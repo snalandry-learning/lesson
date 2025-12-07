@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Advanced Assessments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a3a52; --accent: #d4af37; --text: #2c3e50; --bg: #fdfbf7; --card-bg: #ffffff; --shadow: rgba(26, 58, 82, 0.08); --correct: #2d7a3e; --incorrect: #8b4a4a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #2c5f7f 100%); color: white; padding: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        .header-content { max-width: 900px; margin: 0 auto; }
+        .module-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 0.5rem; }
+        h1 { font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+        .nav-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+        .nav-link { color: white; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+        .content { max-width: 900px; margin: 3rem auto; padding: 0 2rem; }
+        .content-section { background: var(--card-bg); border-radius: 12px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 20px var(--shadow); }
+        h2 { font-family: 'Fraunces', serif; color: var(--primary); font-size: 1.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--accent); }
+        ul { margin: 1rem 0 1.5rem 1.5rem; }
+        li { margin: 0.75rem 0; line-height: 1.7; }
+        .assessment { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; }
+        .scenario { background: white; padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: 8px; margin-bottom: 2rem; font-style: italic; }
+        .question { font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { background: white; padding: 1.25rem; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; transition: all 0.2s; }
+        .option:hover { border-color: var(--accent); transform: translateX(4px); }
+        .option-label { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .feedback { display: none; margin-top: 1rem; padding: 1.25rem; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #888; }
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        .feedback.correct { background: #d4edda; border-left-color: var(--correct); }
+        .feedback.incorrect { background: #f8d7da; border-left-color: var(--incorrect); }
+        .feedback-label { font-weight: 600; margin-bottom: 0.5rem; }
+        .correct .feedback-label { color: var(--correct); }
+        .incorrect .feedback-label { color: var(--incorrect); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } .content { padding: 0 1rem; margin: 2rem auto; } .content-section, .assessment { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="module-label">Module 6</div>
+            <h1>How to Develop Advanced Assessments for E-Learning Projects</h1>
+            <div class="nav-links">
+                <a href="lesson-05.html" class="nav-link">← Previous</a>
+                <a href="index.html" class="nav-link">Course Home</a>
+                <a href="lesson-07.html" class="nav-link">Next Module →</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="content-section">
+            <h2>Principles of advanced assessments</h2>
+            <p>Advanced assessments go beyond simple recall to measure higher-order thinking and real-world application.</p>
+            <ul>
+                <li><strong>Scenario-based questions:</strong> Present realistic situations that require learners to apply knowledge rather than simply retrieve facts from memory.</li>
+                <li><strong>Plausible distractors:</strong> All answer choices should be reasonable options that reflect real decision points, not obviously wrong answers.</li>
+                <li><strong>Tiered feedback:</strong> Provide different levels of feedback that explain why each answer is correct, acceptable, or incorrect, turning assessment into a learning opportunity.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Measuring application vs. recall</h2>
+            <p>The level of cognitive demand in your assessments should match your learning objectives.</p>
+            <ul>
+                <li><strong>Recall assessments:</strong> Appropriate for compliance training where learners must memorize specific facts, procedures, or regulations.</li>
+                <li><strong>Application assessments:</strong> Essential for professional development where success depends on judgment, analysis, and decision-making in complex situations.</li>
+                <li><strong>Combining levels:</strong> Some courses require both recall and application, with assessments that first verify knowledge then test its use.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Creating effective scenarios</h2>
+            <p>Scenarios provide the context for assessing application and judgment.</p>
+            <ul>
+                <li><strong>Realistic context:</strong> Draw scenarios from actual workplace situations your learners encounter or will encounter.</li>
+                <li><strong>Sufficient detail:</strong> Provide enough information for learners to make informed decisions without overwhelming them with irrelevant details.</li>
+                <li><strong>Authentic complexity:</strong> Real-world decisions are rarely clear-cut. Include the ambiguity and competing priorities learners will face on the job.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Designing tiered feedback</h2>
+            <p>Feedback transforms assessment from evaluation into instruction.</p>
+            <ul>
+                <li><strong>Best answer feedback:</strong> Explain why this choice represents the optimal approach and how it aligns with best practices.</li>
+                <li><strong>Acceptable answer feedback:</strong> Acknowledge that this choice could work, but explain why another option is stronger.</li>
+                <li><strong>Incorrect answer feedback:</strong> Identify the flaw in reasoning and guide the learner toward better decision-making without being punitive.</li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <h2>Avoiding assessment pitfalls</h2>
+            <p>Common mistakes can undermine even well-intentioned assessments.</p>
+            <ul>
+                <li><strong>Testing trivial details:</strong> Focus on meaningful decisions and important concepts, not obscure facts that won't matter on the job.</li>
+                <li><strong>Unclear questions:</strong> Ambiguous language leads to frustration. Every question should have one clearly best answer based on the content.</li>
+                <li><strong>Answer-pattern bias:</strong> Vary the position of correct answers and avoid patterns like "C is always right" that learners can exploit.</li>
+            </ul>
+        </div>
+        
+        <div class="assessment">
+            <h2>Assessment</h2>
+            <div class="scenario">
+                <strong>Scenario:</strong> You need to design an assessment for a leadership development course focused on improving judgment and communication. The primary learning objective is: "Learners will choose the best communication strategy when mediating a conflict between two team members."
+            </div>
+            
+            <p class="question">Which assessment approach is most effective for measuring this type of high-level objective?</p>
+            
+            <div class="options">
+                <div class="option" onclick="showFeedback(this, 'correct')">
+                    <div class="option-label">A.</div>
+                    <div>A single scenario presenting a conflict, followed by two plausible communication options, where the learner must select the best choice, receiving tiered feedback that explains the reasoning for the ideal behavior.</div>
+                    <div class="feedback correct">
+                        <div class="feedback-label">✓ Best Answer (Application and Judgment)</div>
+                        <p>This approach uses a scenario to measure application and judgment, which is the goal of professional development training. Tiered feedback on plausible options provides post-assessment instruction and ensures rigor without punishing the learner.</p>
+                    </div>
+                </div>
+                
+                <div class="option" onclick="showFeedback(this, 'incorrect')">
+                    <div class="option-label">B.</div>
+                    <div>Five individual, multiple-choice questions that test the learner's recall of communication models and conflict resolution terminology.</div>
+                    <div class="feedback incorrect">
+                        <div class="feedback-label">✗ Incorrect Answer (Recall Only)</div>
+                        <p>This approach only measures recall and recognition of facts, not the application of skills in a messy, realistic situation. It is suitable for certification tracks (e.g., memorizing terminology) but fails to measure the higher-level development objective.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showFeedback(element, type) {
+            const feedback = element.querySelector('.feedback');
+            feedback.classList.add('show');
+        }
+    </script>
+</body>
+</html>
